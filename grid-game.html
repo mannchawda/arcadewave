@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARCADEWAVE — Grid Game</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/grid.css">
+</head>
+<body>
+
+  <nav>
+    <div class="logo">ARCADEWAVE</div>
+    <div class="nav-links">
+      <a href="index.html">01 — Select Game</a>
+      <a href="grid-game.html" class="active">02 — Grid Game</a>
+    </div>
+  </nav>
+
+  <main class="grid-page">
+
+    <!-- HUD -->
+    <div class="hud">
+      <div class="hud-panel">
+        <span class="hud-label">Lives</span>
+        <div class="hearts" id="heartsDisplay"></div>
+      </div>
+      <div class="hud-panel">
+        <span class="hud-label">Timer</span>
+        <span class="hud-value danger" id="timerDisplay">30</span>
+      </div>
+      <div class="hud-panel">
+        <span class="hud-label">Score</span>
+        <span class="hud-value cyan" id="scoreDisplay">0</span>
+      </div>
+      <div class="hud-panel">
+        <span class="hud-label">Level</span>
+        <span class="hud-value orange" id="levelDisplay">P1</span>
+      </div>
+    </div>
+
+    <!-- Timer bar -->
+    <div class="timer-bar-wrap">
+      <div class="timer-bar" id="timerBar"></div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <div class="input-group">
+        <label>Rows</label>
+        <input type="number" id="rowsInput" value="12" min="10" max="30">
+      </div>
+      <div class="input-group">
+        <label>Cols</label>
+        <input type="number" id="colsInput" value="10" min="10" max="30">
+      </div>
+      <div class="pattern-toggle">
+        <button class="pat-btn active" id="pat1Btn" onclick="setPattern(1)">Pattern 1</button>
+        <button class="pat-btn" id="pat2Btn" onclick="setPattern(2)">Pattern 2</button>
+      </div>
+      <button class="ctrl-btn green" onclick="startGame()">▶ Start</button>
+      <button class="ctrl-btn red" onclick="resetGame()">↺ Reset</button>
+      <button class="ctrl-btn red" onclick="stopGame()">■ Stop</button>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend">
+      <div class="legend-item"><span class="swatch blue"></span>Blue — Collect point</div>
+      <div class="legend-item"><span class="swatch red"></span>Red — Lose life</div>
+      <div class="legend-item"><span class="swatch green"></span>Green — Safe zone</div>
+      <div class="legend-item"><span class="swatch black"></span>Black — Empty</div>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid-container">
+      <div class="game-grid" id="gameGrid"></div>
+    </div>
+
+    <!-- Win/Lose Overlay -->
+    <div class="game-overlay" id="gameOverlay">
+      <div class="overlay-box">
+        <div class="overlay-icon" id="overlayIcon">🏆</div>
+        <h2 class="overlay-title" id="overlayTitle">YOU WIN!</h2>
+        <p class="overlay-sub" id="overlaySub">All tiles collected</p>
+        <p class="overlay-score" id="overlayScore">Score: 0</p>
+        <button class="ctrl-btn orange" onclick="playAgain()">▶ Play Again</button>
+        <button class="ctrl-btn red" onclick="closeOverlay()">✕ Exit</button>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/grid.js"></script>
+</body>
+</html>

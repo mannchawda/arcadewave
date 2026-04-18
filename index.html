@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARCADEWAVE — Select Your Game</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+  <nav>
+    <div class="logo">ARCADEWAVE</div>
+    <div class="nav-links">
+      <a href="index.html" class="active">01 — Select Game</a>
+      <a href="grid-game.html">02 — Grid Game</a>
+    </div>
+  </nav>
+
+  <main class="selection-page">
+
+    <div class="page-header">
+      <p class="page-label">// Game Library</p>
+      <h1 class="page-title">SELECT YOUR GAME</h1>
+    </div>
+
+    <div class="carousel-section">
+
+      <div class="carousel-wrapper">
+        <button class="carousel-btn" id="prevBtn">&#8249;</button>
+
+        <div class="carousel-viewport" id="carouselViewport">
+          <div class="carousel-track" id="carouselTrack">
+
+            <div class="game-card" data-index="0">
+              <img src="assets/shooter.jpg" alt="Sharp Shooter">
+              <div class="card-overlay">
+                <h3 class="card-title">Sharp Shooter</h3>
+                <span class="card-hint">▶ TAP TO PLAY</span>
+              </div>
+            </div>
+
+            <div class="game-card" data-index="1">
+              <img src="assets/red_light_green_light.jpg" alt="Red Light Green Light">
+              <div class="card-overlay">
+                <h3 class="card-title">Red Light Green Light</h3>
+                <span class="card-hint">▶ TAP TO PLAY</span>
+              </div>
+            </div>
+
+            <div class="game-card" data-index="2">
+              <img src="assets/find_the_color.jpg" alt="Find The Color">
+              <div class="card-overlay">
+                <h3 class="card-title">Find The Color</h3>
+                <span class="card-hint">▶ TAP TO PLAY</span>
+              </div>
+            </div>
+
+            <div class="game-card" data-index="3">
+              <img src="assets/escape_the_lava.jpg" alt="Escape The Lava">
+              <div class="card-overlay">
+                <h3 class="card-title">Escape The Lava</h3>
+                <span class="card-hint">▶ TAP TO PLAY</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <button class="carousel-btn" id="nextBtn">&#8250;</button>
+      </div>
+
+      <div class="carousel-dots" id="carouselDots"></div>
+      <button class="start-btn" id="startBtn">▶ START GAME</button>
+
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal-box">
+        <div class="modal-header">
+          <span class="modal-title" id="modalTitle">GAME PREVIEW</span>
+          <button class="modal-close" id="modalClose">✕ CLOSE</button>
+        </div>
+        <div class="modal-video">
+          <video id="previewVideo" controls autoplay muted loop>
+            //.js will set the src dynamically based on selected game
+          </video>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/carousel.js"></script>
+</body>
+</html>

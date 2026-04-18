@@ -1,0 +1,311 @@
+/* PAGE LAYOUT */
+.selection-page {
+  min-height: calc(100vh - 65px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50px 20px;
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 0%, rgba(255,106,0,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 30% at 50% 100%, rgba(0,229,255,0.05) 0%, transparent 60%);
+}
+
+/* PAGE HEADER */
+.page-header {
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+.page-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: var(--orange);
+  letter-spacing: 4px;
+  margin-bottom: 14px;
+  opacity: 0.7;
+}
+
+.page-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: 8px;
+  color: var(--white);
+  text-shadow: 0 0 40px rgba(255,106,0,0.3);
+}
+
+/* CAROUSEL WRAPPER */
+.carousel-section {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.carousel-wrapper {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ARROW BUTTONS */
+.carousel-btn {
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  background: rgba(255,106,0,0.08);
+  border: 1px solid var(--border);
+  color: var(--orange);
+  font-size: 28px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.carousel-btn:hover {
+  background: rgba(255,106,0,0.2);
+  border-color: var(--orange);
+  box-shadow: 0 0 20px var(--orange-glow);
+}
+
+/* VIEWPORT — the clipping window */
+.carousel-viewport {
+  flex: 1;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.carousel-viewport:active {
+  cursor: grabbing;
+}
+
+/* TRACK — the sliding strip */
+.carousel-track {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+
+/* GAME CARDS — landscape 16:9 */
+.game-card {
+  flex-shrink: 0;
+  width: 420px;
+  height: 236px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  cursor: pointer;
+  transition: transform 0.4s ease, opacity 0.4s ease, filter 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.game-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+/* CARD TEXT OVERLAY */
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 55%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px 22px;
+}
+
+.card-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.card-hint {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--orange);
+  margin-top: 5px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  text-transform: uppercase;
+}
+
+/* ACTIVE CARD */
+.game-card.active {
+  transform: scale(1.06);
+  opacity: 1;
+  filter: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 40px var(--orange-glow), 0 0 80px rgba(255,106,0,0.1);
+}
+
+.game-card.active .card-hint {
+  opacity: 1;
+}
+
+.game-card.active img {
+  transform: scale(1.04);
+}
+
+/* SIDE CARDS — dimmed */
+.game-card.side-1 {
+  transform: scale(0.88);
+  opacity: 0.5;
+  filter: blur(1px) brightness(0.6);
+}
+
+.game-card.side-2 {
+  transform: scale(0.76);
+  opacity: 0.25;
+  filter: blur(2px) brightness(0.4);
+}
+
+/* DOTS */
+.carousel-dots {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.dot.active {
+  background: var(--orange);
+  border-color: var(--orange);
+  box-shadow: 0 0 10px var(--orange-glow);
+  transform: scale(1.3);
+}
+
+/* START BUTTON */
+.start-btn {
+  background: transparent;
+  border: 1px solid var(--orange);
+  color: var(--orange);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  padding: 16px 60px;
+  cursor: pointer;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.start-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--orange);
+  transform: translateX(-101%);
+  transition: transform 0.3s ease;
+}
+
+.start-btn:hover {
+  color: #000;
+  box-shadow: 0 0 30px var(--orange-glow);
+}
+
+.start-btn:hover::before {
+  transform: translateX(0);
+}
+
+.start-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+/* MODAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0,0,0,0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-box {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  width: 90%;
+  max-width: 900px;
+  box-shadow: 0 0 60px var(--orange-glow);
+  animation: popIn 0.3s ease;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--orange);
+}
+
+.modal-close {
+  background: rgba(255,50,50,0.1);
+  border: 1px solid rgba(255,50,50,0.4);
+  color: #ff4444;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 7px 18px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.modal-close:hover {
+  background: rgba(255,50,50,0.25);
+}
+
+.modal-video {
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.modal-video video {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
